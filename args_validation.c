@@ -6,13 +6,13 @@
 /*   By: ael-mtao <ael-mtao@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 17:23:05 by ael-mtao          #+#    #+#             */
-/*   Updated: 2026/12/14 17:48:39 by ael-mtao         ###   ########.fr       */
+/*   Updated: 2026/12/14 23:44:38 by ael-mtao         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-// ***********************************************************************check for whitespaces******************************************************************
+// ************check for whitespaces************
 int	is_whitespace(char c)
 {
 	if (c == 32 || (c >= 9 && c <= 13))
@@ -20,7 +20,7 @@ int	is_whitespace(char c)
 	return (0);
 }
 
-//*****************************************************************check if the arguments are all numbers********************************************************
+//************check if the arguments are all numbers************
 int	arg_is_valid(char *str)
 {
 	int	i;
@@ -50,7 +50,7 @@ int	arg_is_valid(char *str)
 	return (1);
 }
 
-//*****************************************************************main args validation function*****************************************************************
+//************main args validation function************
 int	args_validation(char **args)
 {
 	int	i;

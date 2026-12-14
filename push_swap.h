@@ -1,3 +1,14 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   push_swap.h                                        :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: ael-mtao <ael-mtao@student.1337.ma>        +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/14 23:40:05 by ael-mtao          #+#    #+#             */
+/*   Updated: 2026/12/14 23:41:06 by ael-mtao         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
 
 #ifndef PUSH_SWAP_H
 # define PUSH_SWAP_H
@@ -49,11 +60,11 @@ int		build_stack(char **args, t_stack *a);
 int		has_duplicate(t_stack *s, int value);
 
 /* stack_utils.c */
-t_node	*node_new(int value);
-void	stack_add_back(t_stack *s, t_node *node);
-void	stack_clear(t_stack *s);
-t_node	*stack_last(t_stack *s);
-int		stack_is_sorted(t_stack *s);
+t_node	*ft_creat_new_node(int value);
+t_node	*ft_get_last_node(t_stack *stack);
+void	ft_stack_add_back(t_stack *stack, t_node *node);
+void	ft_stack_clear(t_stack *stack);
+int		ft_stack_is_sorted(t_stack *stack);
 
 /* stack_find.c */
 int		stack_min_pos(t_stack *s);
