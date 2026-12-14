@@ -6,7 +6,7 @@
 /*   By: ael-mtao <ael-mtao@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 17:23:05 by ael-mtao          #+#    #+#             */
-/*   Updated: 2026/12/12 15:29:31 by ael-mtao         ###   ########.fr       */
+/*   Updated: 2026/12/14 17:48:39 by ael-mtao         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,7 +34,8 @@ int	arg_is_valid(char *str)
 		found_a_num = 0;
 		while (str[i] && is_whitespace(str[i]))
 			i++;
-		if ((str[i] == '+' || str[i] == '-') && str[i + 1] >= '0' && str[i + 1] <= '9')
+		if ((str[i] == '+' || str[i] == '-')
+			&& str[i + 1] >= '0' && str[i + 1] <= '9')
 			i++;
 		while (str[i] && str[i] >= '0' && str[i] <= '9')
 		{
@@ -50,7 +51,7 @@ int	arg_is_valid(char *str)
 }
 
 //*****************************************************************main args validation function*****************************************************************
-int args_validation(char **args)
+int	args_validation(char **args)
 {
 	int	i;
 
@@ -61,10 +62,10 @@ int args_validation(char **args)
 			return (0);
 		i++;
 	}
+	return (1);
 }
 
-// ./push_swap 45 21 5 -21 --complex --simple --medium --adaptative O(n2) O(n racine n)  O(m log (n))
-
+// ./push_swap 45 21 5 -21 --complex --simple --medium --adaptative
 // 6 5 4 23 8 9
 // 3 2 1 6 4 5
 // a = 3 2 1 6 4 5

@@ -6,7 +6,7 @@
 /*   By: ael-mtao <ael-mtao@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/12 15:48:03 by ael-mtao          #+#    #+#             */
-/*   Updated: 2026/12/12 16:05:51 by ael-mtao         ###   ########.fr       */
+/*   Updated: 2026/12/14 17:53:29 by ael-mtao         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,21 +16,6 @@
 # include <stdlib.h>
 # include <unistd.h>
 // # include "libft/libft.h"
-
-typedef enum e_strategy
-{
-	STRAT_ADAPTIVE,
-	STRAT_SIMPLE,
-	STRAT_MEDIUM,
-	STRAT_COMPLEX
-}	t_strategy;
-
-typedef enum e_class
-{
-	CLASS_N2,
-	CLASS_NSQRTN,
-	CLASS_NLOGN
-}	t_class;
 
 typedef struct s_node
 {
@@ -62,13 +47,13 @@ typedef struct s_bench
 
 typedef struct s_ctx
 {
-	t_stack		a;
-	t_stack		b;
-	t_bench		bench;
-	t_strategy	strategy;
-	t_class		complexity;
-	int			bench_on;
-	double		disorder;
+	t_stack	a;
+	t_stack	b;
+	t_bench	bench;
+	char	*strategy;
+	char	*complexity;
+	int		bench_on;
+	double	disorder;
 }	t_ctx;
 
 /* args_validation.c */
