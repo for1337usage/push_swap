@@ -6,7 +6,7 @@
 /*   By: ael-mtao <ael-mtao@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 17:18:21 by ael-mtao          #+#    #+#             */
-/*   Updated: 2026/12/15 14:16:44 by ael-mtao         ###   ########.fr       */
+/*   Updated: 2026/12/15 14:44:59 by ael-mtao         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,10 +14,10 @@
 
 void	data_init(t_data *data)
 {
-	data->a.top = NULL;
-	data->a.size = 0;
-	data->b.top = NULL;
-	data->b.size = 0;
+	data->stack_a.top = NULL;
+	data->stack_a.size = 0;
+	data->stack_b.top = NULL;
+	data->stack_b.size = 0;
 	data->sa = 0;
 	data->sb = 0;
 	data->ss = 0;
@@ -42,6 +42,6 @@ int	main(int argc, char **argv)
 	t_data	data;
 
 	data_init(&data);
-	if (argc == 1 || !args_validation(argv + 1, stack_a))
+	if (argc == 1 || !args_validation(argv + 1, &data.stack_a))
 		return (0);
 }

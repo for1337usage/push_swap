@@ -19,8 +19,8 @@ typedef struct s_stack
 
 typedef struct s_data
 {
-	t_stack	a;
-	t_stack	b;
+	t_stack	stack_a;
+	t_stack	stack_b;
 	int		sa;
 	int		sb;
 	int		ss;
