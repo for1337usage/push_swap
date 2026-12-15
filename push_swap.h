@@ -1,22 +1,8 @@
-/* ************************************************************************** */
-/*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   push_swap.h                                        :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: ael-mtao <ael-mtao@student.1337.ma>        +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/14 23:40:05 by ael-mtao          #+#    #+#             */
-/*   Updated: 2026/12/14 23:41:06 by ael-mtao         ###   ########.fr       */
-/*                                                                            */
-/* ************************************************************************** */
-
 #ifndef PUSH_SWAP_H
 # define PUSH_SWAP_H
 
 # include <stdlib.h>
 # include <unistd.h>
-
-/* Structures */
 
 typedef struct s_node
 {
@@ -31,20 +17,26 @@ typedef struct s_stack
 	int		size;
 }	t_stack;
 
-typedef struct s_bench
+typedef struct s_data
 {
-	int	sa;
-	int	sb;
-	int	ss;
-	int	pa;
-	int	pb;
-	int	ra;
-	int	rb;
-	int	rr;
-	int	rra;
-	int	rrb;
-	int	rrr;
-}	t_bench;
+	t_stack	a;
+	t_stack	b;
+	int		sa;
+	int		sb;
+	int		ss;
+	int		pa;
+	int		pb;
+	int		ra;
+	int		rb;
+	int		rr;
+	int		rra;
+	int		rrb;
+	int		rrr;
+	int		bench_on;
+	double	disorder;
+	char	*strategy;
+	char	*complexity;
+}	t_data;
 
 /* args_validation.c */
 int		is_whitespace(char c);
@@ -52,8 +44,7 @@ int		arg_is_valid(char *str);
 int		args_validation(char **args);
 
 /* flags.c */
-int		parse_flags(int argc, char **argv, char ***args,
-			char **strategy, int *bench_on);
+char	**parse_flags(int argc, char **argv, t_data *data);
 
 /* build_stack.c */
 int		build_stack(char **args, t_stack *a);
@@ -76,36 +67,32 @@ void	assign_index(t_stack *a);
 double	compute_disorder(t_stack *a);
 
 /* operations */
-void	pa(t_stack *a, t_stack *b, t_bench *bench);
-void	pb(t_stack *a, t_stack *b, t_bench *bench);
-
-void	sa(t_stack *a, t_bench *bench);
-void	sb(t_stack *b, t_bench *bench);
-void	ss(t_stack *a, t_stack *b, t_bench *bench);
-
-void	ra(t_stack *a, t_bench *bench);
-void	rb(t_stack *b, t_bench *bench);
-void	rr(t_stack *a, t_stack *b, t_bench *bench);
-
-void	rra(t_stack *a, t_bench *bench);
-void	rrb(t_stack *b, t_bench *bench);
-void	rrr(t_stack *a, t_stack *b, t_bench *bench);
+void	pa(t_data *data);
+void	pb(t_data *data);
+void	sa(t_data *data);
+void	sb(t_data *data);
+void	ss(t_data *data);
+void	ra(t_data *data);
+void	rb(t_data *data);
+void	rr(t_data *data);
+void	rra(t_data *data);
+void	rrb(t_data *data);
+void	rrr(t_data *data);
 
 /* sort_utils.c */
-void	rotate_a_to_top(t_stack *a, t_bench *bench, int pos);
-void	rotate_b_to_top(t_stack *b, t_bench *bench, int pos);
+void	rotate_a_to_top(t_data *data, int pos);
+void	rotate_b_to_top(t_data *data, int pos);
 
 /* algorithms */
-void	sort_simple(t_stack *a, t_stack *b, t_bench *bench);
-void	sort_medium(t_stack *a, t_stack *b, t_bench *bench);
-void	sort_complex(t_stack *a, t_stack *b, t_bench *bench);
-void	sort_adaptive(t_stack *a, t_stack *b, t_bench *bench,
-			double disorder);
+void	sort_simple(t_data *data);
+void	sort_medium(t_data *data);
+void	sort_complex(t_data *data);
+void	sort_adaptive(t_data *data);
 
 /* bench.c, main.c */
-void	print_bench(t_bench *bench, char *strategy, double disorder);
-void	run_strategy(char *strategy, t_stack *a, t_stack *b,
-			t_bench *bench, double disorder);
-void	error_exit(t_stack *a, t_stack *b);
+void	data_init(t_data *data);
+void	print_bench(t_data *data);
+void	run_strategy(t_data *data);
+void	error_exit(t_data *data);
 
 #endif
