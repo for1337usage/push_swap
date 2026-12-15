@@ -6,7 +6,7 @@
 #    By: ael-mtao <ael-mtao@student.1337.ma>        +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/12/08 17:19:07 by ael-mtao          #+#    #+#              #
-#    Updated: 2026/12/15 16:28:54 by ael-mtao         ###   ########.fr        #
+#    Updated: 2026/12/15 17:45:31 by ael-mtao         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -18,7 +18,7 @@ CC = cc
 
 FLAGS = -Wall -Wextra -Werror
 
-OBJ = main.o args_validation.o stack_utils.o updated_libft_funcs.o
+OBJ = main.o args_validation.o stack_utils.o updated_libft_funcs.o flags.o
 
 BONUS_OBJ =
 

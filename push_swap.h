@@ -1,3 +1,16 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   push_swap.h                                        :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: ael-mtao <ael-mtao@student.1337.ma>        +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/15 17:11:53 by ael-mtao          #+#    #+#             */
+/*   Updated: 2026/12/15 18:16:18 by ael-mtao         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+
 #ifndef PUSH_SWAP_H
 # define PUSH_SWAP_H
 
@@ -39,27 +52,25 @@ typedef struct s_data
 	char	*complexity;
 }	t_data;
 
-/*libft_funcs.c*/
+/* updated_libft_funcs.c */
 long	ft_atoi(const char *nptr);
 int		ft_isdigit(int c);
 
 /* args_validation.c */
 int		is_whitespace(char c);
 int		arg_is_valid(char *str);
+int		extract_integers(char *str, t_stack *stack_a);
+int		has_duplicate(t_stack *stack, int value);
 int		args_validation(char **args, t_stack *stack_a);
 
 /* flags.c */
 char	**parse_flags(int argc, char **argv, t_data *data);
 
-/* build_stack.c */
-int		build_stack(char **args, t_stack *a);
-int		has_duplicate(t_stack *s, int value);
-
 /* stack_utils.c */
 t_node	*ft_creat_new_node(int value);
 t_node	*ft_get_last_node(t_stack *stack);
 void	ft_stack_add_back(t_stack *stack, t_node *node);
-char	*ft_stack_clear(t_stack *stack);
+void	ft_stack_clear(t_stack *stack);
 int		ft_stack_is_sorted(t_stack *stack);
 
 /* stack_find.c */

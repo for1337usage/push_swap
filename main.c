@@ -6,7 +6,7 @@
 /*   By: ael-mtao <ael-mtao@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 17:18:21 by ael-mtao          #+#    #+#             */
-/*   Updated: 2026/12/15 14:46:36 by ael-mtao         ###   ########.fr       */
+/*   Updated: 2026/12/15 18:15:22 by ael-mtao         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,14 +32,49 @@ void	data_init(t_data *data)
 	data->bench_on = 0;
 	data->disorder = 0;
 	data->strategy = NULL;
-	data->complexity = "O(n^2)";
+	data->complexity = NULL;
+}
+
+static int	setup_input(int argc, char **argv, t_data *data)
+{
+	char	**args;
+
+	args = parse_flags(argc, argv, data);
+	if (!args || !args[0])
+	{
+		free(args);
+		return (0);
+	}
+	if (!data->strategy)
+		data->strategy = "adaptive";
+	if (!args_validation(args, &data->stack_a))
+	{
+		free(args);
+		return (0);
+	}
+	free(args);
+	return (1);
+}
+
+static void	clear_data(t_data *data)
+{
+	ft_stack_clear(&data->stack_a);
+	ft_stack_clear(&data->stack_b);
 }
 
 int	main(int argc, char **argv)
 {
 	t_data	data;
 
-	data_init(&data);
-	if (argc == 1 || !args_validation(argv + 1, &data.stack_a))
+	if (argc == 1)
 		return (0);
+	data_init(&data);
+	if (!setup_input(argc, argv, &data))
+	{
+		clear_data(&data);
+		write(2, "Error\n", 6);
+		return (1);
+	}
+	clear_data(&data);
+	return (0);
 }

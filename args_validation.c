@@ -6,13 +6,12 @@
 /*   By: ael-mtao <ael-mtao@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 17:23:05 by ael-mtao          #+#    #+#             */
-/*   Updated: 2026/12/15 16:24:04 by ael-mtao         ###   ########.fr       */
+/*   Updated: 2026/12/15 18:03:36 by ael-mtao         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "push_swap.h"
 
-// ************check for whitespaces************
+#include "push_swap.h"
 
 int	is_whitespace(char c)
 {
@@ -20,8 +19,6 @@ int	is_whitespace(char c)
 		return (1);
 	return (0);
 }
-
-//************check if the arguments are all numbers************
 
 int	arg_is_valid(char *str)
 {
@@ -52,6 +49,20 @@ int	arg_is_valid(char *str)
 	return (1);
 }
 
+int	has_duplicate(t_stack *stack, int value)
+{
+	t_node	*current;
+
+	current = stack->top;
+	while (current)
+	{
+		if (current->value == value)
+			return (1);
+		current = current->next;
+	}
+	return (0);
+}
+
 int	extract_integers(char *str, t_stack *stack_a)
 {
 	long	num;
@@ -64,7 +75,7 @@ int	extract_integers(char *str, t_stack *stack_a)
 		if (!*str)
 			break ;
 		num = ft_atoi(str);
-		if (num > INT_MAX || num < INT_MIN)
+		if (num > INT_MAX || num < INT_MIN || has_duplicate(stack_a, num))
 			return (0);
 		while (*str && (*str == '+' || *str == '-' || ft_isdigit(*str)))
 			str++;
@@ -72,16 +83,11 @@ int	extract_integers(char *str, t_stack *stack_a)
 			str++;
 		node = ft_creat_new_node((int)num);
 		if (!node)
-		{
-			ft_stack_clear(stack_a);
 			return (0);
-		}
 		ft_stack_add_back(stack_a, node);
 	}
 	return (1);
 }
-
-//************main args validation function************
 
 int	args_validation(char **args, t_stack *stack_a)
 {
@@ -90,16 +96,12 @@ int	args_validation(char **args, t_stack *stack_a)
 	i = 0;
 	while (args[i])
 	{
-		if (!arg_is_valid(args[i]))
+		if (!arg_is_valid(args[i]) || !extract_integers(args[i], stack_a))
+		{
+			ft_stack_clear(stack_a);
 			return (0);
-		if (!extract_integers(args[i], stack_a))
-			return (0);
+		}
 		i++;
 	}
 	return (1);
 }
-
-// ./push_swap 45 21 5 -21 --complex --simple --medium --adaptative
-// 6 5 4 23 8 9
-// 3 2 1 6 4 5
-// a = 3 2 1 6 4 5
