@@ -6,13 +6,14 @@
 /*   By: ael-mtao <ael-mtao@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 17:23:05 by ael-mtao          #+#    #+#             */
-/*   Updated: 2026/12/14 23:44:38 by ael-mtao         ###   ########.fr       */
+/*   Updated: 2026/12/15 11:36:14 by ael-mtao         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
 // ************check for whitespaces************
+
 int	is_whitespace(char c)
 {
 	if (c == 32 || (c >= 9 && c <= 13))
@@ -21,6 +22,7 @@ int	is_whitespace(char c)
 }
 
 //************check if the arguments are all numbers************
+
 int	arg_is_valid(char *str)
 {
 	int	i;
@@ -37,7 +39,7 @@ int	arg_is_valid(char *str)
 		if ((str[i] == '+' || str[i] == '-')
 			&& str[i + 1] >= '0' && str[i + 1] <= '9')
 			i++;
-		while (str[i] && str[i] >= '0' && str[i] <= '9')
+		while (str[i] && ft_isdigit(str[i]))
 		{
 			found_a_num = 1;
 			i++;
@@ -50,8 +52,38 @@ int	arg_is_valid(char *str)
 	return (1);
 }
 
+int	extract_integers(char *str, t_stack *stack_a)
+{
+	long	num;
+	t_node	*node;
+
+	while (*str)
+	{
+		num = ft_atoi(str);
+		if (num > 2147483647 || num < -2147483648)
+			return (0);
+		while (*str && is_whitespace(*str))
+			str++;
+		while (*str && (*str == '+' || *str == '-' || ft_isdigit(*str)))
+			str++;
+		while (*str && is_whitespace(*str))
+			str++;
+		node = ft_creat_new_node(num);
+		if (!node)
+		{
+			ft_stack_clear(stack_a);
+			return (0);
+		}
+		ft_stack_add_back(stack_a, node);
+		if (!*str)
+			return (1);
+	}
+	return (1);
+}
+
 //************main args validation function************
-int	args_validation(char **args)
+
+int	args_validation(char **args, t_stack *stack_a)
 {
 	int	i;
 
@@ -60,6 +92,7 @@ int	args_validation(char **args)
 	{
 		if (!arg_is_valid(args[i]))
 			return (0);
+		extract_integers(args[i], stack_a);
 		i++;
 	}
 	return (1);

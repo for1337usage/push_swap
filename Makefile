@@ -6,7 +6,7 @@
 #    By: ael-mtao <ael-mtao@student.1337.ma>        +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/12/08 17:19:07 by ael-mtao          #+#    #+#              #
-#    Updated: 2026/12/08 17:19:08 by ael-mtao         ###   ########.fr        #
+#    Updated: 2026/12/15 10:02:41 by ael-mtao         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -18,7 +18,7 @@ CC = cc
 
 FLAGS = -Wall -Wextra -Werror
 
-OBJ =
+OBJ = main.o args_validation.o stack_utils.o
 
 BONUS_OBJ =
 
@@ -32,7 +32,7 @@ $(BONUS_NAME): $(BONUS_OBJ)
 
 bonus: $(BONUS_NAME)
 
-%.o: %.c
+%.o: %.c push_swap.h
 	$(CC) $(FLAGS) -c $< -o $@
 
 clean:

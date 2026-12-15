@@ -6,7 +6,7 @@
 /*   By: ael-mtao <ael-mtao@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/14 17:26:49 by ael-mtao          #+#    #+#             */
-/*   Updated: 2026/12/14 23:38:51 by ael-mtao         ###   ########.fr       */
+/*   Updated: 2026/12/15 11:30:52 by ael-mtao         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -51,7 +51,7 @@ void	ft_stack_add_back(t_stack *stack, t_node *node)
 	stack->size++;
 }
 
-void	ft_stack_clear(t_stack *stack)
+char	*ft_stack_clear(t_stack *stack)
 {
 	t_node	*next;
 
@@ -62,6 +62,7 @@ void	ft_stack_clear(t_stack *stack)
 		stack->top = next;
 	}
 	stack->size = 0;
+	return (NULL);
 }
 
 int	ft_stack_is_sorted(t_stack *stack)
