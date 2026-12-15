@@ -6,7 +6,7 @@
 /*   By: ael-mtao <ael-mtao@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 17:23:05 by ael-mtao          #+#    #+#             */
-/*   Updated: 2026/12/15 11:36:14 by ael-mtao         ###   ########.fr       */
+/*   Updated: 2026/12/15 16:24:04 by ael-mtao         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -59,24 +59,24 @@ int	extract_integers(char *str, t_stack *stack_a)
 
 	while (*str)
 	{
-		num = ft_atoi(str);
-		if (num > 2147483647 || num < -2147483648)
-			return (0);
 		while (*str && is_whitespace(*str))
 			str++;
+		if (!*str)
+			break ;
+		num = ft_atoi(str);
+		if (num > INT_MAX || num < INT_MIN)
+			return (0);
 		while (*str && (*str == '+' || *str == '-' || ft_isdigit(*str)))
 			str++;
 		while (*str && is_whitespace(*str))
 			str++;
-		node = ft_creat_new_node(num);
+		node = ft_creat_new_node((int)num);
 		if (!node)
 		{
 			ft_stack_clear(stack_a);
 			return (0);
 		}
 		ft_stack_add_back(stack_a, node);
-		if (!*str)
-			return (1);
 	}
 	return (1);
 }
@@ -92,7 +92,8 @@ int	args_validation(char **args, t_stack *stack_a)
 	{
 		if (!arg_is_valid(args[i]))
 			return (0);
-		extract_integers(args[i], stack_a);
+		if (!extract_integers(args[i], stack_a))
+			return (0);
 		i++;
 	}
 	return (1);

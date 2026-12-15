@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   libft_funcs.c                                      :+:      :+:    :+:   */
+/*   updated_libft_funcs.c                              :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: ael-mtao <ael-mtao@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/15 10:21:14 by ael-mtao          #+#    #+#             */
-/*   Updated: 2026/12/15 11:16:47 by ael-mtao         ###   ########.fr       */
+/*   Updated: 2026/12/15 16:35:38 by ael-mtao         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,15 +21,15 @@ int	ft_isdigit(int c)
 	return (0);
 }
 
-
 long	ft_atoi(const char *nptr)
 {
 	long	result;
+	long	limit;
 	int		sign;
 
 	sign = 1;
 	result = 0;
-	while ((*nptr >= 9 && *nptr <= 13) || (*nptr == ' '))
+	while ((*nptr >= 9 && *nptr <= 13) || *nptr == ' ')
 		nptr++;
 	if (*nptr == '-' || *nptr == '+')
 	{
@@ -37,8 +37,13 @@ long	ft_atoi(const char *nptr)
 			sign = -1;
 		nptr++;
 	}
-	while (*nptr && !(*nptr < '0' || *nptr > '9'))
+	limit = INT_MAX;
+	if (sign < 0)
+		limit++;
+	while (ft_isdigit(*nptr))
 	{
+		if (result > (limit - (*nptr - '0')) / 10)
+			return (sign * (limit + 1));
 		result = result * 10 + *nptr - '0';
 		nptr++;
 	}
