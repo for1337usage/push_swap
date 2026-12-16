@@ -6,7 +6,7 @@
 /*   By: ael-mtao <ael-mtao@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 17:18:21 by ael-mtao          #+#    #+#             */
-/*   Updated: 2026/12/15 18:15:22 by ael-mtao         ###   ########.fr       */
+/*   Updated: 2026/12/16 11:29:43 by ael-mtao         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,17 +40,19 @@ static int	setup_input(int argc, char **argv, t_data *data)
 	char	**args;
 
 	args = parse_flags(argc, argv, data);
-	if (!args || !args[0])
+	if (!args)
+		return (-1);
+	if (!args[0])
 	{
 		free(args);
 		return (0);
 	}
 	if (!data->strategy)
-		data->strategy = "adaptive";
+		data->strategy = "Adaptive";
 	if (!args_validation(args, &data->stack_a))
 	{
 		free(args);
-		return (0);
+		return (-1);
 	}
 	free(args);
 	return (1);
@@ -65,16 +67,14 @@ static void	clear_data(t_data *data)
 int	main(int argc, char **argv)
 {
 	t_data	data;
+	int		status;
 
 	if (argc == 1)
 		return (0);
 	data_init(&data);
-	if (!setup_input(argc, argv, &data))
-	{
-		clear_data(&data);
+	status = setup_input(argc, argv, &data);
+	if (status == -1)
 		write(2, "Error\n", 6);
-		return (1);
-	}
 	clear_data(&data);
-	return (0);
+	return (status == -1);
 }

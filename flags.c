@@ -10,7 +10,6 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-
 #include "push_swap.h"
 
 static int	ft_strcmp(const char *s1, const char *s2)
@@ -35,13 +34,13 @@ static int	set_strategy(t_data *data, char *name)
 static int	handle_flag(char *arg, t_data *data)
 {
 	if (ft_strcmp(arg, "--simple") == 0)
-		return (set_strategy(data, "simple"));
+		return (set_strategy(data, "Simple"));
 	else if (ft_strcmp(arg, "--medium") == 0)
-		return (set_strategy(data, "medium"));
+		return (set_strategy(data, "Medium"));
 	else if (ft_strcmp(arg, "--complex") == 0)
-		return (set_strategy(data, "complex"));
+		return (set_strategy(data, "Complex"));
 	else if (ft_strcmp(arg, "--adaptive") == 0)
-		return (set_strategy(data, "adaptive"));
+		return (set_strategy(data, "Adaptive"));
 	else if (ft_strcmp(arg, "--bench") == 0)
 	{
 		data->bench_on = 1;
