@@ -6,7 +6,7 @@
 /*   By: ael-mtao <ael-mtao@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 17:18:21 by ael-mtao          #+#    #+#             */
-/*   Updated: 2026/12/16 11:29:43 by ael-mtao         ###   ########.fr       */
+/*   Updated: 2026/12/17 20:30:36 by ael-mtao         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -54,6 +54,8 @@ static int	setup_input(int argc, char **argv, t_data *data)
 		free(args);
 		return (-1);
 	}
+	assign_index(&data->stack_a);
+	calcul_disorder(data);
 	free(args);
 	return (1);
 }

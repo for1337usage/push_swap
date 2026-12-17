@@ -6,7 +6,7 @@
 /*   By: ael-mtao <ael-mtao@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/15 17:11:53 by ael-mtao          #+#    #+#             */
-/*   Updated: 2026/12/17 10:06:11 by ael-mtao         ###   ########.fr       */
+/*   Updated: 2026/12/17 20:42:15 by ael-mtao         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -52,10 +52,6 @@ typedef struct s_data
 	char	*complexity;
 }	t_data;
 
-/* ops */
-void	pa(t_data *data);
-void	pb(t_data *data);
-
 /* updated_libft_funcs.c */
 long	ft_atoi(const char *nptr);
 int		ft_isdigit(int c);
@@ -83,8 +79,8 @@ int		stack_max_pos(t_stack *s);
 int		stack_find_pos(t_stack *s, int index);
 
 /* index.c, disorder.c */
-void	assign_index(t_stack *a);
-double	compute_disorder(t_stack *a);
+void	assign_index(t_stack *stack_a);
+void	calcul_disorder(t_data *data);
 
 /* operations */
 void	pa(t_data *data);
