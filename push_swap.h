@@ -6,7 +6,7 @@
 /*   By: ael-mtao <ael-mtao@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/15 17:11:53 by ael-mtao          #+#    #+#             */
-/*   Updated: 2026/12/16 10:50:44 by ael-mtao         ###   ########.fr       */
+/*   Updated: 2026/12/17 10:06:11 by ael-mtao         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -51,6 +51,10 @@ typedef struct s_data
 	char	*strategy;
 	char	*complexity;
 }	t_data;
+
+/* ops */
+void	pa(t_data *data);
+void	pb(t_data *data);
 
 /* updated_libft_funcs.c */
 long	ft_atoi(const char *nptr);
