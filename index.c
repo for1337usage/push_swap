@@ -6,7 +6,7 @@
 /*   By: ael-mtao <ael-mtao@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/17 11:45:28 by ael-mtao          #+#    #+#             */
-/*   Updated: 2026/12/17 20:51:33 by ael-mtao         ###   ########.fr       */
+/*   Updated: 2026/12/19 15:23:07 by ael-mtao         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,9 +14,9 @@
 
 void	assign_index(t_stack *stack_a)
 {
-	long long		bigger_than;
-	t_node	*node;
-	t_node	*s_node;
+	long long	bigger_than;
+	t_node		*node;
+	t_node		*s_node;
 
 	node = stack_a->top;
 	while (node)

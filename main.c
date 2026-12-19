@@ -6,7 +6,7 @@
 /*   By: ael-mtao <ael-mtao@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 17:18:21 by ael-mtao          #+#    #+#             */
-/*   Updated: 2026/12/17 20:30:36 by ael-mtao         ###   ########.fr       */
+/*   Updated: 2026/12/19 19:44:15 by ael-mtao         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -66,6 +66,11 @@ static void	clear_data(t_data *data)
 	ft_stack_clear(&data->stack_b);
 }
 
+void	run_strategy(t_data *data)
+{
+	// here where to run the sorting algorithm
+}
+
 int	main(int argc, char **argv)
 {
 	t_data	data;
@@ -75,6 +80,9 @@ int	main(int argc, char **argv)
 		return (0);
 	data_init(&data);
 	status = setup_input(argc, argv, &data);
+	run_strategy(&data);
+	if (data.bench_on)
+		print_bench(&data);
 	if (status == -1)
 		write(2, "Error\n", 6);
 	clear_data(&data);

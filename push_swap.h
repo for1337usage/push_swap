@@ -6,7 +6,7 @@
 /*   By: ael-mtao <ael-mtao@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/15 17:11:53 by ael-mtao          #+#    #+#             */
-/*   Updated: 2026/12/17 20:42:15 by ael-mtao         ###   ########.fr       */
+/*   Updated: 2026/12/19 17:22:32 by ael-mtao         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,6 +17,7 @@
 # include <unistd.h>
 # include <limits.h>
 # include <stdio.h>
+# include <stdarg.h>
 
 typedef struct s_node
 {
@@ -81,6 +82,17 @@ int		stack_find_pos(t_stack *s, int index);
 /* index.c, disorder.c */
 void	assign_index(t_stack *stack_a);
 void	calcul_disorder(t_data *data);
+
+/* bench.c */
+void	print_bench(t_data *data);
+
+/* ft_dpintf */
+int		ft_dprintf(int fd, const char *str, ...);
+void	ft_putchar_fd(char c, int fd, ssize_t *ret);
+void	ft_putnbr_fd(long long n, int fd, ssize_t *ret);
+void	ft_putunbr_fd(unsigned int n, int fd, ssize_t *ret);
+void	ft_putstr_fd(char *s, int fd, ssize_t *ret);
+int		ft_toupper(int c);
 
 /* operations */
 void	pa(t_data *data);

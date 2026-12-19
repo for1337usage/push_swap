@@ -1,6 +1,6 @@
 #include "push_swap.h"
 
-static void	swap_stack(t_stack *s)
+static	void	swap_stack(t_stack *s)
 {
 	t_node	*first;
 	t_node	*second;

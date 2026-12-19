@@ -1,4 +1,5 @@
 #include "push_swap.h"
+
 static void	rev_rotate_stack(t_stack *s)
 {
 	t_node	*prev;
