@@ -1,50 +1,50 @@
 #include "push_swap.h"
 
-void	rotate_a_to_top(t_data *d, int pos)
+void	rotate_a_to_top(t_data *data, int pos)
 {
 	int	i;
 
-	if (!d || pos <= 0 || pos >= d->stack_a.size)
+	if (!data || pos <= 0 || pos >= data->stack_a.size)
 		return ;
 	i = 0;
-	if (pos <= d->stack_a.size / 2)
+	if (pos <= data->stack_a.size / 2)
 	{
 		while (i < pos)
 		{
-			ra(d);
+			ra(data);
 			i++;
 		}
 	}
 	else
 	{
-		while (i < d->stack_a.size - pos)
+		while (i < data->stack_a.size - pos)
 		{
-			rra(d);
+			rra(data);
 			i++;
 		}
 	}
 }
 
-void	rotate_b_to_top(t_data *d, int pos)
+void	rotate_b_to_top(t_data *data, int pos)
 {
 	int	i;
 
-	if (!d || pos <= 0 || pos >= d->stack_b.size)
+	if (!data || pos <= 0 || pos >= data->stack_b.size)
 		return ;
 	i = 0;
-	if (pos <= d->stack_b.size / 2)
+	if (pos <= data->stack_b.size / 2)
 	{
 		while (i < pos)
 		{
-			rb(d);
+			rb(data);
 			i++;
 		}
 	}
 	else
 	{
-		while (i < d->stack_b.size - pos)
+		while (i < data->stack_b.size - pos)
 		{
-			rrb(d);
+			rrb(data);
 			i++;
 		}
 	}

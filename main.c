@@ -6,7 +6,7 @@
 /*   By: ael-mtao <ael-mtao@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 17:18:21 by ael-mtao          #+#    #+#             */
-/*   Updated: 2026/12/19 19:44:15 by ael-mtao         ###   ########.fr       */
+/*   Updated: 2026/12/23 11:56:45 by ael-mtao         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -68,7 +68,14 @@ static void	clear_data(t_data *data)
 
 void	run_strategy(t_data *data)
 {
-	// here where to run the sorting algorithm
+	if (ft_strcmp(data->strategy, "Simple") == 0)
+		return ;// sort_simple(data); added when coded
+	else if (ft_strcmp(data->strategy, "Medium") == 0)
+		return ;// sort_medium(data); added when coded
+	else if (ft_strcmp(data->strategy, "Complex") == 0)
+		sort_complex(data, &data->stack_a, &data->stack_b);
+	else
+		return ;// sort_adaptive(data); added when coded
 }
 
 int	main(int argc, char **argv)
@@ -80,10 +87,13 @@ int	main(int argc, char **argv)
 		return (0);
 	data_init(&data);
 	status = setup_input(argc, argv, &data);
-	run_strategy(&data);
-	if (data.bench_on)
-		print_bench(&data);
-	if (status == -1)
+	if (status == 1)
+	{
+		run_strategy(&data);
+		if (data.bench_on)
+			print_bench(&data);
+	}
+	else if (status == -1)
 		write(2, "Error\n", 6);
 	clear_data(&data);
 	return (status == -1);

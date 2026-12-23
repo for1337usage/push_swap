@@ -6,7 +6,7 @@
 /*   By: ael-mtao <ael-mtao@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/15 10:21:14 by ael-mtao          #+#    #+#             */
-/*   Updated: 2026/12/15 18:04:55 by ael-mtao         ###   ########.fr       */
+/*   Updated: 2026/12/23 12:07:15 by ael-mtao         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,4 +46,21 @@ long	ft_atoi(const char *nptr)
 		nptr++;
 	}
 	return (result * sign);
+}
+
+int	ft_strcmp(const char *s1, const char *s2)
+{
+	const unsigned char	*str1;
+	const unsigned char	*str2;
+
+	if (!s1 || !s2)
+		return (-1);
+	str1 = (const unsigned char *)s1;
+	str2 = (const unsigned char *)s2;
+	while (*str1 && (*str1 == *str2))
+	{
+		str1++;
+		str2++;
+	}
+	return (*str1 - *str2);
 }

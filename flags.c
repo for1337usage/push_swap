@@ -12,19 +12,9 @@
 
 #include "push_swap.h"
 
-static int	ft_strcmp(const char *s1, const char *s2)
-{
-	size_t	i;
-
-	i = 0;
-	while (s1[i] && s1[i] == s2[i])
-		i++;
-	return ((unsigned char)s1[i] - (unsigned char)s2[i]);
-}
-
 static int	set_strategy(t_data *data, char *name)
 {
-	if (data->strategy == NULL)
+	if (data->strategy == NULL)// ./push_swap --simple --simple
 		data->strategy = name;
 	else if (ft_strcmp(data->strategy, name) != 0)
 		return (-1);

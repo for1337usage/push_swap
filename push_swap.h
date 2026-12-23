@@ -6,7 +6,7 @@
 /*   By: ael-mtao <ael-mtao@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/15 17:11:53 by ael-mtao          #+#    #+#             */
-/*   Updated: 2026/12/19 17:22:32 by ael-mtao         ###   ########.fr       */
+/*   Updated: 2026/12/23 11:38:58 by ael-mtao         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -56,6 +56,7 @@ typedef struct s_data
 /* updated_libft_funcs.c */
 long	ft_atoi(const char *nptr);
 int		ft_isdigit(int c);
+int		ft_strcmp(const char *s1, const char *s2);
 
 /* args_validation.c */
 int		is_whitespace(char c);
@@ -114,7 +115,7 @@ void	rotate_b_to_top(t_data *data, int pos);
 /* algorithms */
 void	sort_simple(t_data *data);
 void	sort_medium(t_data *data);
-void	sort_complex(t_data *data);
+void	sort_complex(t_data *data, t_stack *stack_a, t_stack *stack_b);
 void	sort_adaptive(t_data *data);
 
 /* bench.c, main.c */
