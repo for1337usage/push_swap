@@ -6,7 +6,7 @@
 /*   By: ael-mtao <ael-mtao@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 17:18:21 by ael-mtao          #+#    #+#             */
-/*   Updated: 2026/12/23 11:56:45 by ael-mtao         ###   ########.fr       */
+/*   Updated: 2026/12/23 14:11:44 by ael-mtao         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -75,7 +75,7 @@ void	run_strategy(t_data *data)
 	else if (ft_strcmp(data->strategy, "Complex") == 0)
 		sort_complex(data, &data->stack_a, &data->stack_b);
 	else
-		return ;// sort_adaptive(data); added when coded
+		sort_adaptive(data);
 }
 
 int	main(int argc, char **argv)

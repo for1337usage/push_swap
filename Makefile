@@ -6,7 +6,7 @@
 #    By: ael-mtao <ael-mtao@student.1337.ma>        +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/12/08 17:19:07 by ael-mtao          #+#    #+#              #
-#    Updated: 2026/12/23 12:07:56 by ael-mtao         ###   ########.fr        #
+#    Updated: 2026/12/23 14:37:58 by ael-mtao         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -18,7 +18,7 @@ CC = cc
 
 FLAGS = -Wall -Wextra -Werror
 
-OBJ = main.o args_validation_and_build.o stack_utils.o updated_libft_funcs.o flags.o ops_push.o disorder.o index.o bench.o ft_dprintf.o ft_putchar_fd.o ft_putnbr_fd.o ft_putstr_fd.o ft_putunbr_fd.o ft_toupper.o ops_swap.o ops_rotate.o ops_reverse.o stack_find.o sort_utils.o complex.o
+OBJ = main.o args_validation_and_build.o stack_utils.o updated_libft_funcs.o flags.o ops_push.o disorder.o index.o bench.o ft_dprintf.o ft_putchar_fd.o ft_putnbr_fd.o ft_putstr_fd.o ft_putunbr_fd.o ft_toupper.o ops_swap.o ops_rotate.o ops_reverse.o stack_find.o sort_utils.o complex.o adaptive.o
 
 BONUS_OBJ =
 
